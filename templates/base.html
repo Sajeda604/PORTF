@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ me.name }} · {{ me.title }}{% endblock %}</title>
+<meta name="description" content="{{ me.tagline }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="wrap bar">
+  <a class="name" href="{{ url_for('index') }}">{{ me.name }}</a>
+  <nav><a href="{{ url_for('index') }}#work">Work</a> <a href="{{ url_for('index') }}#library">Library</a> <a href="{{ me.github }}">GitHub</a></nav>
+</header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+<footer class="wrap foot">{{ me.name }} · {{ me.title }}</footer>
+</body>
+</html>

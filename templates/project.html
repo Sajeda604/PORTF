@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }} · {{ me.name }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('index') }}#work">Back to all projects</a></p>
+<h1 class="ptitle">{{ p.title }}</h1>
+<p class="lead">{{ p.summary }}</p>
+<p class="tags">{{ p.stack | join(", ") }}</p>
+{% if p.problem %}<h2>The problem</h2><p>{{ p.problem }}</p>{% endif %}
+{% if p.how %}<h2>How it works</h2><ol>{% for s in p.how %}<li>{{ s }}</li>{% endfor %}</ol>{% endif %}
+{% if p.note %}<h2>Good to know</h2><p>{{ p.note }}</p>{% endif %}
+{% if p.credit %}<p class="note">Original project: <a href="{{ p.credit.url }}">{{ p.credit.name }}</a> ({{ p.credit.license }}).</p>{% endif %}
+<p class="cta"><a class="btn" href="{{ p.repo }}">View code on GitHub</a></p>
+{% endblock %}

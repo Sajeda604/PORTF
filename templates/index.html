@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>{{ me.headline }}</h1>
+  <p class="lead">{{ me.tagline }}</p>
+  <figure class="chat" aria-label="Example exchange with the order assistant">
+    <p class="q" dir="rtl" lang="ar">بدي بيتزا مارغريتا وحدة من البيتزا الملكية، والدفع كاش</p>
+    <p class="a" dir="rtl" lang="ar">طلبك: بيتزا مارغريتا × 1 من مطعم البيتزا الملكية. الإجمالي 15 ريال، الدفع كاش.</p>
+    <figcaption>Example exchange from the voice and text order assistant.</figcaption>
+  </figure>
+  <p class="cta"><a class="btn" href="#work">See the work</a>
+  {% if me.email %}<a class="btn ghost" href="mailto:{{ me.email }}">Email me</a>{% endif %}</p>
+</section>
+
+<section id="work">
+  <h2>Selected work</h2>
+  {% for p in featured %}
+  <article class="row">
+    <div>
+      <h3><a href="{{ url_for('project', slug=p.slug) }}">{{ p.title }}</a></h3>
+      <p>{{ p.summary }}</p>
+      <p class="tags">{{ p.stack | join(", ") }}</p>
+    </div>
+    <a class="small" href="{{ p.repo }}">Code</a>
+  </article>
+  {% endfor %}
+</section>
+
+<section id="library">
+  <h2>Learning projects</h2>
+  {% for p in learning %}
+  <article class="row">
+    <div><h3><a href="{{ url_for('project', slug=p.slug) }}">{{ p.title }}</a></h3><p>{{ p.summary }}</p></div>
+    <a class="small" href="{{ p.repo }}">Code</a>
+  </article>
+  {% endfor %}
+  <h2>Teaching library</h2>
+  <p class="note">{{ me.library_note }}</p>
+  {% for p in library %}
+  <article class="row">
+    <div><h3><a href="{{ url_for('project', slug=p.slug) }}">{{ p.title }}</a></h3><p>{{ p.summary }}</p></div>
+    <a class="small" href="{{ p.repo }}">Code</a>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

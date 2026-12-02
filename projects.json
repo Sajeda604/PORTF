@@ -1,0 +1,240 @@
+{
+ "profile": {
+  "name": "Sajeda",
+  "title": "AI Engineer, NLP and RAG",
+  "headline": "I build Arabic chatbots and voice agents that answer from your own data.",
+  "tagline": "Freelance AI engineer working on retrieval-augmented chatbots, speech pipelines and NLP, from prototype to a deployed API.",
+  "github": "https://github.com/Sajeda604",
+  "email": "",
+  "library_note": "Open-source projects adapted for teaching, each with run guides and a suggested reading order. Credit and license are shown where the original is known."
+ },
+ "projects": [
+  {
+   "slug": "order-assistant",
+   "title": "Voice and text order assistant",
+   "kind": "original",
+   "repo": "https://github.com/Sajeda604/RAG_Order",
+   "summary": "A multi-store ordering bot. Customers speak or type in Arabic or English, and it returns a structured order ready for a backend.",
+   "stack": [
+    "Python",
+    "FastAPI",
+    "LangChain",
+    "FAISS",
+    "Groq (Llama 3.3 70B, Whisper)",
+    "sentence-transformers"
+   ],
+   "problem": "Customers of a delivery app want to order from several stores in natural language, by voice or text, without filling forms.",
+   "how": [
+    "Audio is transcribed with Whisper large-v3 through Groq; typed text skips this step.",
+    "The store catalog is embedded with a multilingual MiniLM model and indexed in FAISS.",
+    "Llama 3.3 70B answers only from the retrieved catalog, suggests alternatives for missing items, and replies in the customer's language.",
+    "When the order is complete the model emits a structured order (store, items, quantities, total, payment), and the API posts it as JSON to an orders endpoint."
+   ]
+  },
+  {
+   "slug": "dashboard-chatbot",
+   "title": "Dashboard assistant API",
+   "kind": "original",
+   "repo": "https://github.com/Sajeda604/madar_chatbot2",
+   "summary": "A RAG chatbot API that answers questions about a project-management dashboard, with a React widget to embed it.",
+   "stack": [
+    "Python",
+    "FastAPI",
+    "LangChain",
+    "FAISS",
+    "Groq",
+    "Docker",
+    "React"
+   ],
+   "problem": "Users of a project-management dashboard needed answers about the product without leaving the page.",
+   "how": [
+    "PDF and text knowledge files are split, embedded and stored in a FAISS index at build time.",
+    "POST /chat retrieves the relevant passages and asks a Groq-hosted LLM to answer from them; GET /health reports whether the index loaded.",
+    "The service ships as a Docker image for Hugging Face Spaces, and MadarChatBot.jsx is the embeddable chat widget."
+   ]
+  },
+  {
+   "slug": "arabic-company-assistant",
+   "title": "Arabic company assistant",
+   "kind": "original",
+   "repo": "https://github.com/Sajeda604/tadchatbot_clean",
+   "summary": "An Arabic-first RAG assistant that answers questions about a software company's services and projects.",
+   "stack": [
+    "Python",
+    "Streamlit",
+    "LangChain",
+    "FAISS",
+    "Groq"
+   ],
+   "problem": "Visitors ask about a company's services in Arabic and expect answers drawn from the company's own documents.",
+   "how": [
+    "Documents in PDF or TXT are indexed with faiss_build.py, and a checker script validates the index.",
+    "The Streamlit interface is right-to-left, retrieves more passages than a basic setup, and suggests follow-up questions.",
+    "Answers come from a Groq-hosted LLM grounded in the retrieved text."
+   ]
+  },
+  {
+   "slug": "multilingual-sentiment",
+   "title": "Multilingual sentiment analysis",
+   "kind": "original",
+   "repo": "https://github.com/Sajeda604/sentiment-analysis",
+   "summary": "Sentiment classification for English, Modern Standard Arabic and Levantine Arabic, with a calibrated confidence score.",
+   "stack": [
+    "Python",
+    "scikit-learn",
+    "TF-IDF",
+    "Streamlit",
+    "Docker"
+   ],
+   "problem": "Most sentiment tools skip Levantine dialect, so Arabic social-style text is often misread.",
+   "how": [
+    "generate_dataset.py builds a labeled dataset for three languages, with optional augmentation.",
+    "train.py compares Logistic Regression and Linear SVM with grid search and cross-validation, then calibrates probabilities.",
+    "The run produces confusion matrices and calibration plots, and a Streamlit app serves predictions with a confidence percentage."
+   ],
+   "note": "The training data is generated and augmented rather than collected from real users, so the scores show the method, not production accuracy."
+  },
+  {
+   "slug": "arabic-voice-agent",
+   "title": "Local Arabic voice agent",
+   "kind": "original",
+   "repo": "https://github.com/Sajeda604/sajeda-v2",
+   "summary": "A speech-in, speech-out Arabic agent that runs entirely on local hardware, with no cloud calls.",
+   "stack": [
+    "Python",
+    "faster-whisper",
+    "Ollama (Llama 3.1 8B)",
+    "Habibi TTS"
+   ],
+   "problem": "Some organizations cannot send voice data to external services, so the whole pipeline has to run on-premises.",
+   "how": [
+    "faster-whisper (int8, CPU) transcribes the Arabic audio file.",
+    "Llama 3.1 8B served by Ollama writes the reply.",
+    "Habibi TTS turns the reply into Arabic speech, and the script reports the time of each stage."
+   ]
+  },
+  {
+   "slug": "movie-recommender",
+   "title": "Movie recommender",
+   "kind": "learning",
+   "repo": "https://github.com/Sajeda604/Movie-Recommender-System",
+   "summary": "A content-based recommender on the TMDB 5000 dataset that shows five similar films with posters.",
+   "stack": [
+    "Python",
+    "pandas",
+    "scikit-learn",
+    "Streamlit"
+   ],
+   "note": "A learning project built on a widely used tutorial pattern."
+  },
+  {
+   "slug": "stock-tracker",
+   "title": "Stock tracker",
+   "kind": "opensource",
+   "repo": "https://github.com/Sajeda604/Stock-Tracker-Using-Python-master1",
+   "summary": "A Streamlit app that charts closing prices from yfinance, with a run guide and teaching order added.",
+   "stack": [
+    "Python",
+    "Streamlit",
+    "yfinance"
+   ],
+   "credit": {
+    "name": "deepankarvarma/Stock-Tracker-Using-Python",
+    "url": "https://github.com/deepankarvarma/Stock-Tracker-Using-Python",
+    "license": "MIT"
+   }
+  },
+  {
+   "slug": "tkinter-calculator",
+   "title": "Tkinter calculator",
+   "kind": "opensource",
+   "repo": "https://github.com/Sajeda604/TkinterCalculator-main",
+   "summary": "A desktop calculator in one file, documented for beginners.",
+   "stack": [
+    "Python",
+    "Tkinter"
+   ],
+   "credit": {
+    "name": "BaseMax/TkinterCalculator",
+    "url": "https://github.com/BaseMax/TkinterCalculator",
+    "license": "GPL v3"
+   }
+  },
+  {
+   "slug": "ytdlp-gui",
+   "title": "YT-DLP GUI",
+   "kind": "opensource",
+   "repo": "https://github.com/Sajeda604/ytdlp-gui-master",
+   "summary": "A Tkinter front end for yt-dlp, with a final report and teaching guides.",
+   "stack": [
+    "Python",
+    "Tkinter",
+    "yt-dlp"
+   ],
+   "credit": {
+    "name": "aliencaocao/ytdlp-gui",
+    "url": "https://github.com/aliencaocao/ytdlp-gui",
+    "license": "see upstream repository"
+   }
+  },
+  {
+   "slug": "dirx",
+   "title": "DirX file organizer",
+   "kind": "opensource",
+   "repo": "https://github.com/Sajeda604/dirx-file-organizer-main",
+   "summary": "Tkinter tools that organize, rename, pack and encrypt files, with project maps and run guides.",
+   "stack": [
+    "Python",
+    "Tkinter"
+   ]
+  },
+  {
+   "slug": "news-summarizer",
+   "title": "News article summarizer",
+   "kind": "opensource",
+   "repo": "https://github.com/Sajeda604/News-Article-Summarizer-main",
+   "summary": "Extractive summarization of news articles from a URL, using word-frequency sentence scoring.",
+   "stack": [
+    "Python",
+    "NLP",
+    "Streamlit"
+   ]
+  },
+  {
+   "slug": "translator-gui",
+   "title": "Language translator",
+   "kind": "opensource",
+   "repo": "https://github.com/Sajeda604/Language-Translator-Tkinter-GUI",
+   "summary": "A desktop translator for seven languages built with Tkinter and googletrans.",
+   "stack": [
+    "Python",
+    "Tkinter",
+    "googletrans"
+   ]
+  },
+  {
+   "slug": "text-to-speech",
+   "title": "Text-to-speech app",
+   "kind": "opensource",
+   "repo": "https://github.com/Sajeda604/texttospeech-master",
+   "summary": "An offline desktop app that reads text aloud with adjustable voice and speed.",
+   "stack": [
+    "Python",
+    "Tkinter",
+    "pyttsx3"
+   ]
+  },
+  {
+   "slug": "sales-analysis",
+   "title": "Sales data analysis",
+   "kind": "opensource",
+   "repo": "https://github.com/Sajeda604/sales-data-analysis-main",
+   "summary": "Summary statistics, grouped sales and charts from CSV data with pandas and Matplotlib.",
+   "stack": [
+    "Python",
+    "pandas",
+    "Matplotlib"
+   ]
+  }
+ ]
+}
